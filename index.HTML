@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Farm Mapping</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(rgba(0,100,0,0.75), rgba(0,100,0,0.75)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.button {
+    background: #ff7a00;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* NAV CARDS (ALL IN ONE ROW) */
+.nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.nav-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.nav-card i {
+    font-size: 24px;
+    color: #ff7a00;
+    margin-bottom: 10px;
+}
+
+.nav-card:hover {
+    transform: translateY(-5px);
+}
+
+.nav-card.active {
+    background: #ff7a00;
+    color: white;
+}
+
+.nav-card.active i {
+    color: white;
+}
+
+/* CONTENT AREA */
+.content {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #ff7a00;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* STEPS */
+.steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.step {
+    flex: 1;
+    min-width: 250px;
+    background: #ff7a00;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.step i {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* IMAGE */
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #006400;
+    color: white;
+    margin-top: 30px;
+}
+</style>
+
+<script>
+function showSection(id, el) {
+    let sections = document.querySelectorAll('.section');
+    let cards = document.querySelectorAll('.nav-card');
+
+    sections.forEach(s => s.style.display = "none");
+    cards.forEach(c => c.classList.remove("active"));
+
+    document.getElementById(id).style.display = "block";
+    el.classList.add("active");
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Farm Mapping</h1>
+    <p>Modern GIS solutions for smarter agriculture decisions</p>
+    <a class="button" href="https://wa.me/263782991119"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+</header>
+
+<!-- NAV CARDS (ALL IN ONE ROW) -->
+<div class="nav">
+    <div class="nav-card active" onclick="showSection('about', this)">
+        <i class="fas fa-location-dot"></i>
+        About
+    </div>
+
+    <div class="nav-card" onclick="showSection('services', this)">
+        <i class="fas fa-chart-line"></i>
+        Services
+    </div>
+
+    <div class="nav-card" onclick="showSection('work', this)">
+        <i class="fas fa-map"></i>
+        Sample Work
+    </div>
+
+    <div class="nav-card" onclick="showSection('how', this)">
+        <i class="fas fa-satellite"></i>
+        How It Works
+    </div>
+
+    <div class="nav-card" onclick="showSection('contact', this)">
+        <i class="fas fa-phone"></i>
+        Contact
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    <!-- ABOUT -->
+    <div id="about" class="section">
+        <h2>About Us</h2>
+        <p>
+            We use GIS and satellite technology to help farmers optimize land use,
+            improve productivity, and make data-driven agricultural decisions.
+        </p>
+    </div>
+
+    <!-- SERVICES -->
+    <div id="services" class="section" style="display:none;">
+        <h2>Our Services</h2>
+        <div class="services">
+
+            <div class="card">
+                <h3>Farm Mapping</h3>
+                <p>Accurate boundary and land mapping.</p>
+            </div>
+
+            <div class="card">
+                <h3>Land Zoning</h3>
+                <p>Divide land into productive zones.</p>
+            </div>
+
+            <div class="card">
+                <h3>Crop Planning</h3>
+                <p>Smart crop placement strategy.</p>
+            </div>
+
+            <div class="card">
+                <h3>Irrigation Design</h3>
+                <p>Efficient water system layout.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- WORK -->
+    <div id="work" class="section" style="display:none;">
+        <h2>Sample Work</h2>
+        <img src="C:\Users\ZEC\Downloads\landcover.jpg" alt="Farm Map">
+        <p>Example of precision agriculture mapping and zoning.</p>
+    </div>
+
+    <!-- HOW -->
+    <div id="how" class="section" style="display:none;">
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <i class="fas fa-location-dot"></i>
+                <h3>Send Location</h3>
+                <p>Share farm coordinates via WhatsApp.</p>
+            </div>
+
+            <div class="step">
+                <i class="fas fa-satellite"></i>
+                <h3>Satellite Analysis</h3>
+                <p>We analyze soil and land patterns.</p>
+            </div>
+
+            <div class="step">
+                <i class="fas fa-map"></i>
+                <h3>Receive Map</h3>
+                <p>Get your professional farm map.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="section" style="display:none;">
+        <h2>Contact</h2>
+        <p>📞 WhatsApp: +263782991119</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Smart Farm Mapping | AgriMap Solutions</p>
+</footer>
+
+</body>
+</html>
